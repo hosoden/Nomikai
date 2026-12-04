@@ -61,8 +61,10 @@ Vite の開発サーバーから `/api/analyze` へ転送され、Express サー
 4. Build Command を次のように設定します。
 
 ```bash
-npm install && npm run build
+npm ci --include=dev && npm run build
 ```
+
+`node_modules` は Git に含めず、ロックファイルに基づいて Render 上で依存関係を再現します。ビルドには TypeScript と Vite が必要なため、Render の Build Command にも上記を設定してください。
 
 5. Start Command を次のように設定します。
 
