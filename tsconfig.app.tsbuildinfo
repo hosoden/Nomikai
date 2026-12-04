@@ -1,0 +1,1 @@
+{"root":["./src/app.test.tsx","./src/app.tsx","./src/main.tsx","./src/types.ts","./src/services/gemini.ts","./src/test/setup.ts","./src/utils/analysis.test.ts","./src/utils/analysis.ts","./src/utils/imagecompression.test.ts","./src/utils/imagecompression.ts"],"version":"5.9.3"}
