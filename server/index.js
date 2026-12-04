@@ -7,6 +7,7 @@ import { compressImageDataUrl } from './imageUtils.js';
 import { getUserFriendlyGeminiMessage, isTransientGeminiError } from './geminiErrors.js';
 import { getGeminiModelName } from './geminiConfig.js';
 import { getGeminiSystemPrompt } from './geminiPrompt.js';
+import { buildGeminiRequest } from './geminiRequest.js';
 
 dotenv.config();
 
@@ -18,7 +19,6 @@ const distPath = path.join(__dirname, '..', 'dist');
 
 app.use(cors());
 app.use(express.json({ limit: '10mb' }));
-app.use(basicAuthMiddleware);
 app.use(express.static(distPath));
 
 app.post('/api/analyze', async (req, res) => {
@@ -33,51 +33,9 @@ app.post('/api/analyze', async (req, res) => {
     return res.status(500).send('Gemini APIキーが設定されていません。');
   }
 
-  const systemPrompt = getGeminiSystemPrompt();
-
   try {
     const compressedImageDataUrl = await compressImageDataUrl(image, { maxWidth: 768, quality: 0.7 });
-    const requestBody = {
-      contents: [
-        {
-          role: 'user',
-          parts: [
-            { text: 'この写真を見て、写真偏差値を診断してください。' },
-            { inline_data: { mime_type: 'image/jpeg', data: compressedImageDataUrl.split(',')[1] } }
-          ]
-        }
-      ],
-      systemInstruction: {
-        role: 'system',
-        parts: [{ text: systemPrompt }]
-      },
-      generationConfig: {
-        responseMimeType: 'application/json',
-        responseSchema: {
-          type: 'object',
-          properties: {
-            mainCharacter: { type: 'string' },
-            photoDeviation: { type: 'integer', minimum: 40, maximum: 100 },
-            rank: { type: 'string' },
-            title: { type: 'string' },
-            summary: { type: 'string' },
-            items: {
-              type: 'array',
-              items: {
-                type: 'object',
-                properties: {
-                  name: { type: 'string' },
-                  score: { type: 'integer', minimum: 40, maximum: 100 },
-                  comment: { type: 'string' }
-                },
-                required: ['name', 'score', 'comment']
-              }
-            }
-          },
-          required: ['mainCharacter', 'photoDeviation', 'rank', 'title', 'summary', 'items']
-        }
-      }
-    };
+    const requestBody = buildGeminiRequest(compressedImageDataUrl, getGeminiSystemPrompt());
 
     const modelName = getGeminiModelName();
 
@@ -101,6 +59,10 @@ app.post('/api/analyze', async (req, res) => {
 
       lastErrorMessage = data.error?.message || 'Gemini APIとの通信に失敗しました。';
       if (!isTransientGeminiError(response.status, lastErrorMessage)) {
+        console.error('Gemini API request failed', {
+          status: response.status,
+          message: lastErrorMessage
+        });
         break;
       }
 
@@ -113,6 +75,7 @@ app.post('/api/analyze', async (req, res) => {
 
     return res.status(502).send(getUserFriendlyGeminiMessage(response?.status, lastErrorMessage));
   } catch (error) {
+    console.error('Gemini analysis failed', error);
     return res.status(500).send(error instanceof Error ? error.message : '診断の処理に失敗しました。');
   }
 });
@@ -124,22 +87,3 @@ app.get('*', (_req, res) => {
 app.listen(port, () => {
   console.log(`PicScore server listening on port ${port}`);
 });
-
-export function basicAuthMiddleware(req, res, next) {
-  const username = process.env.BASIC_AUTH_USERNAME;
-  const password = process.env.BASIC_AUTH_PASSWORD;
-
-  if (!username || !password) {
-    return next();
-  }
-
-  const authHeader = req.headers.authorization || '';
-  const expected = 'Basic ' + Buffer.from(`${username}:${password}`).toString('base64');
-
-  if (authHeader === expected) {
-    return next();
-  }
-
-  res.set('WWW-Authenticate', 'Basic realm="PicScore"');
-  return res.status(401).send('認証が必要です。');
-}

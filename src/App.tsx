@@ -11,16 +11,15 @@ const inputIds = {
 };
 
 const loadingMessages = [
-  '全国写真偏差値研究所',
-  '解析開始...',
-  '光の強さを照合中...',
-  '構図の安定感を測定しています...',
-  '色味の熱量を見ています...',
-  '被写体の主役度を確認しています...',
-  '余白の演出力を評価しています...',
-  '視線の導線を確認しています...',
-  '雰囲気の記憶残り度を測定しています...',
-  '一枚の魅力指数を算出しています...'
+  '乾杯の一体感を審査中...',
+  '会場の熱気を集計中...',
+  '料理の主役度を調査中...',
+  '集合写真の結束力を確認中...',
+  '幹事の段取り力を写真から推理中...',
+  '今年もお疲れさま度を算出中...',
+  '宴会の名脇役を捜索中...',
+  '真面目な審査員が資料を作成中...',
+  '忘年会の伝説度を判定中...'
 ];
 
 // Base64 Data URL を Blob に変換するヘルパー関数
@@ -143,7 +142,7 @@ function App() {
   };
 
   const introTitle = useMemo(() => {
-    const specials = ['構図', '光', '色味', '被写体', '余白'];
+    const specials = ['乾杯の一体感', '会場の熱気', '料理の存在感', '幹事の段取り力', '集合写真の結束力'];
     return specials[Math.floor(Math.random() * specials.length)];
   }, [hasSeenIntro]);
 
@@ -152,16 +151,16 @@ function App() {
       <main className="app-card">
         <header className="hero">
           <p className="eyebrow">📸 PicScore</p>
-          <h1>写真偏差値</h1>
-          <p className="hero-copy">写真をアップロードして、ひとことに込められた魅力を読み解きましょう。</p>
+          <h1>忘年会フォトスコア</h1>
+          <p className="hero-copy">真面目な審査と宴会ならではのおふざけで、写真を4つの観点から採点します。</p>
         </header>
 
         {!selectedImage && !result && !loading && !hasStarted && (
           <section className="panel start-panel">
             <div className="start-card">
               <p className="eyebrow">PicScore</p>
-              <h2>今日の1枚を、評価しましょう。</h2>
-              <p className="hero-copy">写真を選ぶだけで、写真偏差値を診断します。</p>
+              <h2>今年の1枚を、審査しましょう。</h2>
+              <p className="hero-copy">写真を選ぶだけで、忘年会らしさを楽しく採点します。</p>
             </div>
             <button className="primary-button" onClick={() => setHasStarted(true)}>START</button>
           </section>
@@ -184,7 +183,7 @@ function App() {
               </label>
             </div>
             <button className="primary-button" onClick={handleSubmit} disabled={!selectedImage}>
-              写真偏差値を診断
+              忘年会写真を審査
             </button>
           </section>
         )}
@@ -199,14 +198,14 @@ function App() {
                 <button className="secondary-button" onClick={handleReset}>やり直す</button>
               </div>
             </div>
-            <button className="primary-button" onClick={handleSubmit}>📷 写真偏差値を診断</button>
+            <button className="primary-button" onClick={handleSubmit}>📷 忘年会写真を審査</button>
           </section>
         )}
 
         {loading && (
           <section className="panel loading-panel">
             <div className="loading-orb">✨</div>
-            <h2>全国写真偏差値研究所</h2>
+            <h2>忘年会写真審査委員会</h2>
             <p className="loading-step">{loadingMessages[Math.floor(Math.random() * loadingMessages.length)]}</p>
             <div className="loading-dots" aria-label="loading">
               <span />
@@ -228,7 +227,7 @@ function App() {
               </div>
             )}
             <div className="result-header">
-              <p className="eyebrow">全国写真偏差値研究所</p>
+              <p className="eyebrow">忘年会写真審査委員会</p>
               <h2>{result.title}</h2>
               <p className="result-rank">{result.rank}</p>
             </div>
@@ -238,7 +237,7 @@ function App() {
                 <strong>{result.mainCharacter}</strong>
               </div>
               <div className="metric-card">
-                <span>偏差値</span>
+                <span>忘年会スコア</span>
                 <strong>{deviationValue}</strong>
               </div>
             </div>

@@ -1,12 +1,12 @@
 # PicScore
 
-PicScore は、写真をアップロードするだけで AI が「写真偏差値」をユーモアと分析の両方で評価する、スマホファーストの Web アプリです。
+PicScore は、会社の忘年会写真を AI が真面目な撮影評価と宴会ならではのおふざけの両方で採点する、スマホファーストの Web アプリです。
 
 ## 概要
 
 - React + TypeScript + Vite で構築
 - スマホからはカメラ起動、PCではファイル選択
-- Gemini API を利用して画像内容を分析し、写真の魅力を総評・4観点で評価
+- Gemini API を利用して画像内容を分析し、写真の魅力を総評・4観点（真面目な観点2つ、おふざけ観点2つ）で評価
 - Render へそのままデプロイできるサーバー付き構成
 
 ## ディレクトリ構成
@@ -77,28 +77,7 @@ GEMINI_API_KEY=your_api_key_here
 PORT=10000
 ```
 
-Render のポートは自動で割り当てられるため、`PORT` は基本的に Render 側で設定した値を使います。必要に応じて `BASIC_AUTH_USERNAME` / `BASIC_AUTH_PASSWORD` も追加してください。
-
-## Basic 認証設定方法
-
-Render では、Express 側で Basic 認証を有効にできます。
-
-### 1. Render の環境変数を設定する
-
-Render の Web Service の Environment で、以下を追加します。
-
-```text
-BASIC_AUTH_USERNAME=picscore
-BASIC_AUTH_PASSWORD=your-strong-password
-```
-
-### 2. アプリを再デプロイする
-
-環境変数を設定したら、Render で再デプロイします。
-
-### 3. ブラウザで確認する
-
-サイトにアクセスすると、ブラウザの認証ダイアログが表示されます。ここで `BASIC_AUTH_USERNAME` / `BASIC_AUTH_PASSWORD` を入力すると、アプリに入れます。
+Render のポートは自動で割り当てられるため、`PORT` は基本的に Render 側で設定した値を使います。Basic 認証は実装していません。通常時は Render のダッシュボードでサービスを一時停止し、忘年会当日に再開してください。`GEMINI_API_KEY` は Render の Environment Variables に登録してください。
 
 ## ビルド方法
 
@@ -108,6 +87,6 @@ npm run build
 
 ## トラブルシューティング
 
-- Gemini API が 500 エラーを返す場合: `.env` の `GEMINI_API_KEY` を確認してください。
+- Gemini API がエラーを返す場合: `.env` または Render の `GEMINI_API_KEY` と、Render のログに記録された Gemini API のエラー内容を確認してください。
 - 画像が読み込めない場合: ファイルサイズが大きすぎないか確認してください。
 - ローカルで API が動かない場合: `npm run dev:server` を別ターミナルで起動してください。
