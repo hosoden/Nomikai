@@ -15,7 +15,7 @@ const loadingMessages = [
   '会場の熱気を集計中...',
   '料理の主役度を調査中...',
   '集合写真の結束力を確認中...',
-  '幹事の段取り力を写真から推理中...',
+  '日頃の段取り力を写真から推理中...',
   '今年もお疲れさま度を算出中...',
   '宴会の名脇役を捜索中...',
   '真面目な審査員が資料を作成中...',
@@ -142,7 +142,7 @@ function App() {
   };
 
   const introTitle = useMemo(() => {
-    const specials = ['乾杯の一体感', '会場の熱気', '料理の存在感', '幹事の段取り力', '集合写真の結束力'];
+    const specials = ['乾杯の一体感', '会場の熱気', '料理の魅力', '日頃の段取り力', '部内の結束力'];
     return specials[Math.floor(Math.random() * specials.length)];
   }, [hasSeenIntro]);
 
@@ -152,7 +152,7 @@ function App() {
         <header className="hero">
           <p className="eyebrow">📸 PicScore</p>
           <h1>忘年会フォトスコア</h1>
-          <p className="hero-copy">アップロードした写真を評価します。</p>
+          <p className="hero-copy">アップロードした写真の評価です。</p>
         </header>
 
         {!selectedImage && !result && !loading && !hasStarted && (
