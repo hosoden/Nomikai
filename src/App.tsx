@@ -152,15 +152,15 @@ function App() {
         <header className="hero">
           <p className="eyebrow">📸 PicScore</p>
           <h1>忘年会フォトスコア</h1>
-          <p className="hero-copy">真面目な審査と宴会ならではのおふざけで、写真を4つの観点から採点します。</p>
+          <p className="hero-copy">アップロードした写真を評価します。</p>
         </header>
 
         {!selectedImage && !result && !loading && !hasStarted && (
           <section className="panel start-panel">
             <div className="start-card">
-              <p className="eyebrow">PicScore</p>
-              <h2>今年の1枚を、審査しましょう。</h2>
-              <p className="hero-copy">写真を選ぶだけで、忘年会らしさを楽しく採点します。</p>
+              <p className="eyebrow">　</p>
+              <h2>あなたの1枚をアップロードしてください。</h2>
+              <p className="hero-copy">楽しく採点します。</p>
             </div>
             <button className="primary-button" onClick={() => setHasStarted(true)}>START</button>
           </section>
