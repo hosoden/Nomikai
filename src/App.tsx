@@ -153,7 +153,7 @@ function App() {
     <div className="app-shell">
       <main className="app-card">
         <header className="hero">
-          <p className="eyebrow">📸 PicScore</p>
+          <p className="eyebrow">📸 NOMISCORE</p>
           <h1>忘年会写真 審査委員会</h1>
           <p className="hero-copy">
             {result

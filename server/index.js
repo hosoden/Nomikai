@@ -85,5 +85,5 @@ app.get('*', (_req, res) => {
 });
 
 app.listen(port, () => {
-  console.log(`PicScore server listening on port ${port}`);
+  console.log(`NOMISCORE server listening on port ${port}`);
 });
