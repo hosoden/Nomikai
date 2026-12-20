@@ -151,8 +151,12 @@ function App() {
       <main className="app-card">
         <header className="hero">
           <p className="eyebrow">📸 PicScore</p>
-          <h1>忘年会フォトスコア</h1>
-          <p className="hero-copy">アップロードした写真の評価です。</p>
+          <h1>忘年会写真 審査委員会</h1>
+          <p className="hero-copy">
+            {result
+              ? 'アップロードした写真の評価結果です。'
+              : 'アップロードした写真を評価します。'}
+          </p>
         </header>
 
         {!selectedImage && !result && !loading && !hasStarted && (
@@ -194,7 +198,6 @@ function App() {
               {previewUrl && <img src={previewUrl} alt="選択した写真" className="preview-image" />}
               <div className="preview-meta">
                 <p>{selectedFileName || '撮影した写真'}</p>
-                <p className="upload-help">サイズを圧縮して解析します</p>
                 <button className="secondary-button" onClick={handleReset}>やり直す</button>
               </div>
             </div>
@@ -205,7 +208,6 @@ function App() {
         {loading && (
           <section className="panel loading-panel">
             <div className="loading-orb">✨</div>
-            <h2>忘年会写真審査委員会</h2>
             <p className="loading-step">{loadingMessages[Math.floor(Math.random() * loadingMessages.length)]}</p>
             <div className="loading-dots" aria-label="loading">
               <span />
