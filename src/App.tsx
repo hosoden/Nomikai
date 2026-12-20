@@ -47,7 +47,10 @@ function App() {
 
   const previewUrl = useMemo(() => selectedImage, [selectedImage]);
   const displayItems = useMemo(() => normalizeAnalysisItems(result?.items), [result?.items]);
-  const deviationValue = result?.photoDeviation ?? result?.campDeviation ?? 0;
+  const deviationValue = Math.min(
+    75,
+    Math.max(35, result?.photoDeviation ?? result?.campDeviation ?? 55),
+  );
 
   const handleFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -164,7 +167,7 @@ function App() {
             <div className="start-card">
               <p className="eyebrow">　</p>
               <h2>あなたの1枚をアップロードしてください。</h2>
-              <p className="hero-copy">楽しく採点します。</p>
+              <p className="hero-copy">注意：無料サイトで運用しているので、撮影した写真は保存されません。</p>
             </div>
             <button className="primary-button" onClick={() => setHasStarted(true)}>START</button>
           </section>
@@ -239,7 +242,7 @@ function App() {
                 <strong>{result.mainCharacter}</strong>
               </div>
               <div className="metric-card">
-                <span>忘年会スコア</span>
+                <span>忘年会 偏差値</span>
                 <strong>{deviationValue}</strong>
               </div>
             </div>

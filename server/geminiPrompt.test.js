@@ -9,6 +9,6 @@ describe('geminiPrompt', () => {
     expect(prompt).toContain('4つの評価観点');
     expect(prompt).toContain('会社の忘年会');
     expect(prompt).toContain('おふざけ観点');
-    expect(prompt).toContain('40〜100');
+    expect(prompt).toContain('35〜75');
   });
 });

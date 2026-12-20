@@ -18,7 +18,7 @@ function buildGeminiRequest(imageDataUrl, systemPrompt) {
         type: 'object',
         properties: {
           mainCharacter: { type: 'string' },
-          photoDeviation: { type: 'integer', minimum: 40, maximum: 100 },
+          photoDeviation: { type: 'integer', minimum: 35, maximum: 75 },
           rank: { type: 'string' },
           title: { type: 'string' },
           summary: { type: 'string' },

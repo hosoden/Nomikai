@@ -8,8 +8,8 @@ describe('buildGeminiRequest', () => {
     expect(request.systemInstruction).toEqual({ parts: [{ text: 'system prompt' }] });
     expect(request.generationConfig.responseSchema.properties.photoDeviation).toEqual({
       type: 'integer',
-      minimum: 40,
-      maximum: 100
+      minimum: 35,
+      maximum: 75
     });
     expect(request.generationConfig.responseSchema.properties.items.items.properties.score).toEqual({
       type: 'integer',
